@@ -5,41 +5,66 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ChronoMap Files - Privacy Policy</title>
   <style>
-    body { font-family: system-ui, sans-serif; max-width: 760px; margin: 40px auto; padding: 0 20px; line-height: 1.6; color: #1e293b; background: #f8fafc; }
+    body { font-family: system-ui, sans-serif; max-width: 780px; margin: 40px auto; padding: 0 20px; line-height: 1.6; color: #1e293b; background: #f8fafc; }
     h1 { color: #b45309; }
+    h2 { margin-top: 28px; }
     code { background: #e2e8f0; padding: 1px 5px; border-radius: 4px; }
   </style>
 </head>
 <body>
   <h1>ChronoMap Files - Privacy Policy</h1>
   <p><em>Last updated: 25 December 2026</em></p>
-  <p>ChronoMap Files is a YouTube channel that publishes short animated historical-map videos.
-  The software used to produce and upload these videos is a private tool operated by the channel owner.</p>
+  <p>ChronoMap Files is a YouTube channel that publishes animated historical-map videos (daily Shorts and
+  longer map documentaries). The software used to produce, upload and measure these videos is a private
+  tool operated by the channel owner. It is not a public service and does not have user accounts.</p>
 
   <h2>What the app does with Google data</h2>
-  <p>The app connects to one YouTube channel (ChronoMap Files) using the
-  <code>https://www.googleapis.com/auth/youtube.upload</code> permission. It uses that permission only to
-  upload finished video files to that channel and to set their title, description, tags, and scheduled
-  publish time.</p>
-
-  <h2>Data we collect</h2>
-  <p>The app does not collect, store, or share personal data about viewers or other users. It stores only:</p>
+  <p>The app connects to one YouTube channel (ChronoMap Files) using two OAuth permissions and one
+  API key, all belonging to the channel owner:</p>
   <ul>
-    <li>an OAuth refresh token, kept in the local Windows Credential Manager of the channel owner's computer
-        (never in a file, never sent anywhere except Google's OAuth servers);</li>
-    <li>the video ID and upload status returned by YouTube for each uploaded video.</li>
+    <li><code>https://www.googleapis.com/auth/youtube.upload</code> - used only to upload finished video
+        files to the ChronoMap Files channel and to set their title, description, tags, privacy status
+        and scheduled publish time.</li>
+    <li><code>https://www.googleapis.com/auth/yt-analytics.readonly</code> - read-only access to the
+        channel owner's YouTube Analytics reports for that same channel (daily views, watch time,
+        subscribers gained/lost, per-video performance, traffic sources and audience retention). It is
+        used only to build the owner's private local dashboard and is never used to modify any data.</li>
+    <li>A YouTube Data API v3 API key - used to read public statistics (title, view count, likes,
+        comments) of the channel's public videos. The key is restricted to the YouTube Data API and is
+        stored in the owner's Windows Credential Manager.</li>
   </ul>
+  <p>Google user data is used only to operate and analyze the channel owner's own YouTube channel. It is
+  never sold, never used for advertising, and never transferred to third parties except as required to
+  call Google's own APIs.</p>
+
+  <h2>Data we collect and store</h2>
+  <p>The app does not collect, store, or share personal data about viewers or other users. It stores only
+  on the channel owner's computer:</p>
+  <ul>
+    <li>an OAuth refresh token, kept in the local Windows Credential Manager (never in a file in the
+        project, never sent anywhere except Google's OAuth servers);</li>
+    <li>the YouTube Data API key, kept in the local Windows Credential Manager;</li>
+    <li>the video ID, upload status and scheduled publish time returned by YouTube for each uploaded
+        video;</li>
+    <li>aggregated analytics summaries and charts generated from the channel's own YouTube Analytics and
+        public statistics, saved locally in the project's <code>reports/</code> folder for the owner to
+        review. These reports are not published or shared.</li>
+  </ul>
+  <p>The OAuth client secret file stays in the owner's local <code>secrets/</code> folder, which is
+  excluded from version control. No credentials are logged.</p>
 
   <h2>Third parties</h2>
-  <p>Data is exchanged only with Google's OAuth and YouTube Data APIs, as required to upload videos.
-  Google's handling of data is described in the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.
+  <p>Data is exchanged only with Google's OAuth, YouTube Data API v3 and YouTube Analytics API, as
+  required to upload videos and to read the channel's own statistics. Google's handling of data is
+  described in the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.
   The app's use of Google user data complies with the
-  <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>,
-  including its Limited Use requirements.</p>
+  <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User
+  Data Policy</a>, including its Limited Use requirements.</p>
 
   <h2>Revoking access</h2>
   <p>You can revoke the app's access at any time from
-  <a href="https://myaccount.google.com/permissions">Google Account permissions</a>.</p>
+  <a href="https://myaccount.google.com/permissions">Google Account permissions</a>. Revoking access
+  stops all uploads and analytics reads. The API key can be deleted in the Google Cloud Console.</p>
 
   <h2>Contact</h2>
   <p>Questions about this policy: the channel owner, via the ChronoMap Files YouTube channel.</p>
